@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Kumar Sah | Portfolio</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font for Professional Look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fc;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      padding: 2.5rem 2.5rem;
+      transition: all 0.2s ease;
+    }
+
+    /* Header / Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #2563eb;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+      background-color: #f1f5f9;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.03);
+    }
+
+    .hero-left .name-title h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .hero-left .name-title .badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-top: 0.3rem;
+    }
+
+    .hero-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .hero-right a {
+      color: #1e293b;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .hero-right a i {
+      margin-right: 8px;
+      width: 1.4rem;
+      color: #2563eb;
+    }
+
+    .hero-right a:hover {
+      color: #2563eb;
+    }
+
+    /* Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.2rem;
+      border: 1px solid #e9edf2;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #475569;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #dbe0e6;
+      padding-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card-item {
+      margin-bottom: 1rem;
+    }
+
+    .card-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-item .title {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .card-item .sub {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .card-item .date {
+      font-size: 0.8rem;
+      background: #e2e8f0;
+      display: inline-block;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-tag {
+      background: white;
+      border: 1px solid #d1d9e6;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      padding: 0.2rem 0;
+    }
+
+    .lang-item span:last-child {
+      font-weight: 500;
+      color: #2563eb;
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .summary p {
+      font-size: 1rem;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 1.2rem 1.5rem;
+      border-radius: 1.2rem;
+      border-left: 5px solid #2563eb;
+    }
+
+    .project-item {
+      background: #f8fafc;
+      border-radius: 1rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e9edf2;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .project-header h4 {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1.1rem;
+    }
+
+    .project-header .tech {
+      font-size: 0.9rem;
+      color: #2563eb;
+      font-weight: 500;
+    }
+
+    .project-header .date {
+      font-size: 0.8rem;
+      background: #e2e8f0;
+      padding: 0.15rem 0.8rem;
+      border-radius: 30px;
+    }
+
+    .project-desc {
+      margin-top: 0.6rem;
+      padding-left: 0.2rem;
+    }
+
+    .project-desc ul {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+
+    .project-desc li {
+      padding: 0.2rem 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .project-desc li::before {
+      content: "▹";
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    .project-links {
+      margin-top: 0.8rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .project-links a:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .edu-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .edu-item:last-child {
+      border-bottom: 0;
+    }
+
+    .edu-item .left .inst {
+      font-weight: 600;
+    }
+
+    .edu-item .left .detail {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .edu-item .right {
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    .strength-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .strength-item {
+      background: white;
+      border: 1px solid #dbe0e6;
+      border-radius: 2rem;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .strength-item i {
+      color: #2563eb;
+    }
+
+    .achievement-list {
+      padding-left: 1.2rem;
+      list-style: square;
+    }
+
+    .achievement-list li {
+      margin-bottom: 0.3rem;
+    }
+
+    .achievement-list li a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .achievement-list li a:hover {
+      text-decoration: underline;
+    }
+
+    .coding-platforms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .platform-card {
+      background: white;
+      border-radius: 0.8rem;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .platform-card .platform-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .platform-card .platform-name i {
+      color: #2563eb;
+    }
+
+    .platform-card .platform-name .badge {
+      font-size: 0.55rem;
+      padding: 0.05rem 0.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      margin-left: auto;
+    }
+
+    .platform-card .platform-name .badge.unrated {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .platform-card .stats {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.8rem;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+
+    .platform-card .stats span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .platform-card .rank {
+      font-size: 0.7rem;
+      background: #eef2f6;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      color: #475569;
+    }
+
+    .leetcode-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .leetcode-stat {
+      background: #f8fafc;
+      padding: 0.3rem;
+      border-radius: 0.6rem;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .leetcode-stat .number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .leetcode-stat .label {
+      font-size: 0.55rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .leetcode-stat.easy .number { color: #00b8a3; }
+    .leetcode-stat.medium .number { color: #ffc01e; }
+    .leetcode-stat.hard .number { color: #ef4743; }
+
+    .interviewbit-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .interviewbit-stat {
+      background: #f8fafc;
+      padding: 0.3rem;
+      border-radius: 0.6rem;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .interviewbit-stat .number {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .interviewbit-stat .label {
+      font-size: 0.55rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .codeforces-stat {
+      font-size: 0.75rem;
+      color: #475569;
+      margin-top: 0.4rem;
+    }
+
+    .codeforces-stat .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.1rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .codeforces-stat .row:last-child {
+      border-bottom: 0;
+    }
+
+    .codeforces-stat .label {
+      color: #64748b;
+    }
+
+    .codeforces-stat .value {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .coding-platforms {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: start;
+        gap: 0.8rem;
+      }
+
+      .hero-left {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .hero-left .name-title h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-right {
+        text-align: left;
+        width: 100%;
+      }
+
+      .container {
+        padding: 1.5rem;
+      }
+
+      .coding-platforms {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .coding-platforms {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1rem;
+      }
+      .container {
+        padding: 1rem;
+        border-radius: 1.5rem;
+      }
+      .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+      .hero-left .name-title h1 {
+        font-size: 1.8rem;
+      }
+      .profile-pic {
+        width: 90px;
+        height: 90px;
+      }
+      .leetcode-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .interviewbit-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-left">
+      <!-- Profile Picture - Medium Size -->
+      <img src="princepic.jpeg" alt="Prince Kumar Sah" class="profile-pic">
+      <div class="name-title">
+        <h1>PRINCE KUMAR SAH</h1>
+        <div class="badge"><i class="fas fa-laptop-code"></i> Fresher Software Developer</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <a href="tel:+917763076450"><i class="fas fa-phone-alt"></i> +91-7763076450</a>
+      <a href="mailto:2403051050371@paruluniversity.edu.in"><i class="fas fa-envelope"></i> 2403051050371@paruluniversity.edu.in</a>
+      <a href="https://linkedin.com/in/princekrsah007" target="_blank"><i class="fab fa-linkedin-in"></i> linkedin.com/in/princekrsah007</a>
+      <a href="https://leetcode.com/u/princekumarsa7/" target="_blank"><i class="fas fa-code"></i> leetcode.com/u/princekumarsa7</a>
+      <a href="https://codeforces.com/profile/princekumarsa7" target="_blank"><i class="fas fa-chess-queen"></i> codeforces.com/profile/princekumarsa7</a>
+      <span><i class="fas fa-map-pin"></i> Vaghodia, Gujarat</span>
+    </div>
+  </div>
+
+  <!-- Grid: Sidebar + Main -->
+  <div class="grid-2">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Education -->
+      <div class="card">
+        <h3><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i> Education</h3>
+        <div class="edu-item">
+          <div class="left">
+            <div class="inst">Parul Institute of Technology</div>
+            <div class="detail">B.Tech (CSE) · CGPA: 6.93</div>
+            <div class="detail" style="font-size:0.75rem; color:#64748b;">08/2024 – 06/2028</div>
+          </div>
+          <div class="right">Gujarat</div>
+        </div>
+        <div class="edu-item">
+          <div class="left">
+            <div class="inst">National Institute of Open Schooling</div>
+            <div class="detail">Class XII · 66.85%</div>
+            <div class="detail" style="font-size:0.75rem; color:#64748b;">01/2024 – 12/2024</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="left">
+            <div class="inst">Mithila Public School</div>
+            <div class="detail">Class X · 66.6%</div>
+            <div class="detail" style="font-size:0.75rem; color:#64748b;">01/2020 – 12/2020</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="card">
+        <h3><i class="fas fa-certificate" style="margin-right: 8px;"></i> Certifications</h3>
+        <div class="card-item"><span class="title">Python, C, Java</span> <span class="sub">- Codetantra</span></div>
+        <div class="card-item"><span class="title">Computer Network</span> <span class="sub">- Nptel</span></div>
+        <div class="card-item"><span class="title">Operating Systems Basics</span> <span class="sub">- Cisco Networking Academy</span></div>
+      </div>
+
+      <!-- Languages -->
+      <div class="card">
+        <h3><i class="fas fa-language" style="margin-right: 8px;"></i> Languages</h3>
+        <div class="lang-item"><span>English</span> <span>Advanced</span></div>
+        <div class="lang-item"><span>Hindi</span> <span>Native</span></div>
+      </div>
+
+      <!-- Strengths -->
+      <div class="card">
+        <h3><i class="fas fa-star" style="margin-right: 8px;"></i> Strengths</h3>
+        <div class="strength-grid">
+          <span class="strength-item"><i class="fas fa-users"></i> Teamwork</span>
+          <span class="strength-item"><i class="fas fa-comments"></i> Communication</span>
+          <span class="strength-item"><i class="fas fa-brain"></i> Quick Learner</span>
+          <span class="strength-item"><i class="fas fa-tasks"></i> Problem Solving</span>
+          <span class="strength-item"><i class="fas fa-chart-line"></i> Leadership</span>
+        </div>
+      </div>
+
+      <!-- Key Achievements -->
+      <div class="card">
+        <h3><i class="fas fa-trophy" style="margin-right: 8px;"></i> Key Achievements</h3>
+        <ul class="achievement-list">
+          <li>Solved 120+ coding problems across <a href="https://leetcode.com/u/princekumarsa7/" target="_blank">LeetCode</a>, <a href="https://www.interviewbit.com/profile/princekumarsa7" target="_blank">InterviewBit</a> & <a href="https://codeforces.com/profile/princekumarsa7" target="_blank">Codeforces</a></li>
+          <li>Active participant in college hackathons & coding contests</li>
+          <li>38+ days of consistent coding on LeetCode</li>
+          <li>Active on InterviewBit</li>
+          <li>Active on Codeforces since 2026</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Summary -->
+      <div class="summary">
+        <p><i class="fas fa-quote-left" style="color:#2563eb; margin-right: 6px;"></i> Motivated and detail-oriented fresher with strong technical skills and hands-on project experience. Passionate about learning and eager to contribute to innovative projects within a forward-thinking organization.</p>
+      </div>
+
+      <!-- Projects -->
+      <div>
+        <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.8rem;"><i class="fas fa-code" style="margin-right: 10px; color:#2563eb;"></i> Projects</h3>
+
+        <div class="project-item">
+          <div class="project-header">
+            <div>
+              <h4>Portfolio Website <span style="font-size:0.7rem; background:#22c55e; color:white; padding:0.1rem 0.6rem; border-radius:30px; margin-left:6px;">Live</span></h4>
+              <span class="tech"><i class="fas fa-tag"></i> HTML, CSS, JavaScript</span>
+            </div>
+            <span class="date">Running Project</span>
+          </div>
+          <div class="project-desc">
+            <ul>
+              <li>Built a fully responsive personal portfolio website showcasing projects, skills, and achievements</li>
+              <li>Implemented interactive features using vanilla JavaScript with smooth animations</li>
+              <li>Optimized for performance and SEO with semantic HTML5 elements</li>
+              <li>Currently running as my primary professional presence online</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/princekumarsa7/portfolio" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+            <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-header">
+            <div>
+              <h4>Flipkart Clone</h4>
+              <span class="tech"><i class="fas fa-tag"></i> HTML, CSS, JavaScript</span>
+            </div>
+            <span class="date">Personal Project</span>
+          </div>
+          <div class="project-desc">
+            <ul>
+              <li>Built a fully responsive e-commerce website clone inspired by Flipkart</li>
+              <li>Implemented product listing, search functionality, and shopping cart features</li>
+              <li>Designed an intuitive UI with modern CSS techniques and interactive elements</li>
+              <li>Deployed on GitHub Pages for live demonstration</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/princekumarsa7/Flipkart" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+            <a href="https://princekumarsa7.github.io/Flipkart" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-header">
+            <div>
+              <h4>BookMyShow Clone</h4>
+              <span class="tech"><i class="fas fa-tag"></i> HTML, CSS, JavaScript</span>
+            </div>
+            <span class="date">Personal Project</span>
+          </div>
+          <div class="project-desc">
+            <ul>
+              <li>Built a fully responsive movie ticket booking platform inspired by BookMyShow</li>
+              <li>Implemented movie listings, show timings, seat selection, and booking features</li>
+              <li>Created an engaging UI with modern design patterns and interactive components</li>
+              <li>Deployed on GitHub Pages for live demonstration</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/princekumarsa7/BookMyShow" target="_blank"><i class="fab fa-github"></i> View on GitHub</a>
+            <a href="https://princekumarsa7.github.io/BookMyShow" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coding Profiles -->
+      <div>
+        <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.8rem;">
+          <i class="fas fa-laptop-code" style="margin-right: 10px; color:#2563eb;"></i> 
+          Coding Profiles
+        </h3>
+
+        <div class="coding-platforms">
+          <!-- LeetCode -->
+          <div class="platform-card">
+            <div class="platform-name">
+              <i class="fab fa-leetcode" style="color:#ffa116;"></i> LeetCode
+              <a href="https://leetcode.com/u/princekumarsa7/" target="_blank" style="font-size:0.7rem; color:#2563eb; margin-left:auto;">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+            </div>
+            <div class="stats">
+              <span>👤 princekumarsa7</span>
+              <span class="rank">Rank: 1,291,579</span>
+            </div>
+            <div class="leetcode-stats">
+              <div class="leetcode-stat easy">
+                <div class="number">124</div>
+                <div class="label">Easy</div>
+              </div>
+              <div class="leetcode-stat medium">
+                <div class="number">60</div>
+                <div class="label">Medium</div>
+              </div>
+              <div class="leetcode-stat hard">
+                <div class="number">10</div>
+                <div class="label">Hard</div>
+              </div>
+            </div>
+            <div style="margin-top:0.4rem; font-size:0.7rem; color:#64748b;">
+              <i class="fas fa-clock"></i>18 max streak · 250+ submissions
+            </div>
+          </div>
+
+          <!-- InterviewBit -->
+          <div class="platform-card">
+            <div class="platform-name">
+              <i class="fas fa-chart-line" style="color:#0073b1;"></i> InterviewBit
+              <a href="https://www.interviewbit.com/profile/princekumarsa7" target="_blank" style="font-size:0.7rem; color:#2563eb; margin-left:auto;">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+            </div>
+            <div class="stats">
+              <span>👤 princekumarsa7</span>
+              <span class="rank">Global: #527,758</span>
+              <span class="rank" style="background:#fef3c7; color:#b45309;">🏆 University: #1</span>
+            </div>
+            <div class="interviewbit-stats">
+              <div class="interviewbit-stat">
+                <div class="number">47</div>
+                <div class="label">Minutes</div>
+              </div>
+              <div class="interviewbit-stat">
+                <div class="number">-</div>
+                <div class="label">Score</div>
+              </div>
+              <div class="interviewbit-stat">
+                <div class="number">-</div>
+                <div class="label">Coins</div>
+              </div>
+            </div>
+            <div style="margin-top:0.4rem; font-size:0.7rem; color:#64748b;">
+              <i class="fas fa-calendar"></i> Since Jun 2026 · India
+            </div>
+          </div>
+
+          <!-- Codeforces -->
+          <div class="platform-card">
+            <div class="platform-name">
+              <i class="fas fa-chess-queen" style="color:#dc143c;"></i> Codeforces
+              <span class="badge unrated">Unrated</span>
+              <a href="https://codeforces.com/profile/princekumarsa7" target="_blank" style="font-size:0.7rem; color:#2563eb; margin-left:auto;">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+            </div>
+            <div class="stats">
+              <span>👤 princekumarsa7</span>
+              <span class="rank">Contribution: 0</span>
+            </div>
+            <div class="codeforces-stat">
+              <div class="row">
+                <span class="label">Last Visit</span>
+                <span class="value">9 hours ago</span>
+              </div>
+              <div class="row">
+                <span class="label">Registered</span>
+                <span class="value">9 hours ago</span>
+              </div>
+              <div class="row">
+                <span class="label">Friend of</span>
+                <span class="value">0 users</span>
+              </div>
+              <div class="row">
+                <span class="label">Status</span>
+                <span class="value" style="color:#b45309;">Unrated</span>
+              </div>
+            </div>
+            <div style="margin-top:0.4rem; font-size:0.7rem; color:#64748b;">
+              <i class="fas fa-clock"></i> Registered since 2026
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div>
+        <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.5rem;"><i class="fas fa-cogs" style="margin-right: 10px; color:#2563eb;"></i> Technical Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Cisco</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Footer -->
+  <div style="margin-top: 2.5rem; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; text-align: center; font-size:0.85rem; color:#64748b;">
+    <i class="fas fa-code" style="margin-right: 6px;"></i> Designed with precision · Prince Kumar Sah
+  </div>
+</div>
+</body>
+</html>
